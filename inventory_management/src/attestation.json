@@ -1,0 +1,9 @@
+{
+  "schema": "domain-intelligent-api-attestation-v2",
+  "domain_id": "inventory_management",
+  "content_hash": "dd37c607c25778d1ee27ce640ceecaf6f678d91d2fcb84c7117e9f1c4ce9ca8b",
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "generated_at": "2026-11-25T16:32:21.091774+00:00",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}

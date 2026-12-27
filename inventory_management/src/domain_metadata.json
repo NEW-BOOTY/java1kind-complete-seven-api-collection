@@ -1,0 +1,42 @@
+{
+  "domain_id": "inventory_management",
+  "version": "1.0.0",
+  "title": "Inventory Management API",
+  "business_purpose": "Manage product stock levels, reservations, receipts, and transfers. Prevent negative inventory through transactional stock control.",
+  "operations": [
+    "register_product",
+    "receive_stock",
+    "reserve_stock",
+    "release_reservation",
+    "adjust_stock",
+    "get_product",
+    "list_products",
+    "check_reorder"
+  ],
+  "entities": [
+    "Product",
+    "StockMovement"
+  ],
+  "business_invariants": [
+    "quantity_on_hand is never negative",
+    "quantity_reserved never exceeds quantity_on_hand",
+    "available_quantity = quantity_on_hand - quantity_reserved",
+    "every stock movement creates an immutable StockMovement record",
+    "discontinued products cannot receive new stock"
+  ],
+  "acceptance_criteria": [
+    "Register product -> quantity_on_hand=0",
+    "Receive 100 units -> quantity_on_hand=100",
+    "Reserve 30 -> quantity_reserved=30, available=70",
+    "Reserve 80 more (exceeds available 70) -> INSUFFICIENT_STOCK",
+    "Adjust -200 (exceeds on_hand) -> NEGATIVE_INVENTORY",
+    "check_reorder returns product when on_hand <= threshold",
+    "Tenant-B cannot see Tenant-A products"
+  ],
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "compiler_version": "1.0.0",
+  "content_hash": "dd37c607c25778d1ee27ce640ceecaf6f678d91d2fcb84c7117e9f1c4ce9ca8b",
+  "generated_at": "2026-11-25T16:32:21.087158+00:00",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}
